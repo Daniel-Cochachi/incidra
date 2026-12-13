@@ -31,4 +31,20 @@ Route::middleware('auth')->group(function(){
         AutenticacionController::class,
         'cerrarSesion'
     ])->name('logout');
+
+    Route::get('/prueba/administrador', function () {
+        return 'Acceso autorizado: Administrador';
+    })->middleware('rol:administrador');
+
+    Route::get('/prueba/tecnico', function () {
+        return 'Acceso autorizado: Técnico';
+    })->middleware('rol:tecnico');
+
+    Route::get('/prueba/empleado', function () {
+        return 'Acceso autorizado: Empleado';
+    })->middleware('rol:empleado');
+
+    Route::get('/prueba/soporte', function () {
+        return 'Acceso autorizado: Personal de soporte';
+    })->middleware('rol:administrador,tecnico');
 });
