@@ -1,0 +1,23 @@
+:root {
+    /* Colores */
+    --color-primario: #5145cd;
+    --color-primario-hover: #4035b5;
+    --color-oscuro: #17192b;
+    --color-fondo: #f5f6fa;
+    --color-blanco: #ffffff;
+    --color-texto: #17192b;
+    --color-secundario: #73788c;
+    --color-borde: #e2e5ed;
+    --color-error: #dc2626;
+
+    /* Tipografia */
+    --fuente-principal: 'Plus Jakarta Sans Variable', sans-serif;
+
+    /* Bordes */
+    --radio-pequeno: 8px;
+    --radio-medio: 12px;
+    --radio-grande: 20px;
+
+    /* Transiciones */
+    --transicion: 180ms ease;
+}
