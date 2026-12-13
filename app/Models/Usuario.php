@@ -11,6 +11,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use App\Enums\RolUsuario;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable(['nombre', 'email', 'password', 'departamento_id'])]
 #[Hidden(['password', 'remember_token'])]
@@ -35,6 +36,22 @@ class Usuario extends Authenticatable
         return $this->belongsTo(
             Departamento::class,
             'departamento_id'
+        );
+    }
+
+    public function ticketsSolicitados(): HasMany
+    {
+        return $this->hasMany(
+            Ticket::class,
+            'solicitante_id'
+        );
+    }
+
+    public function ticketsAsignados(): HasMany
+    {
+        return $this->hasMany(
+            Ticket::class,
+            'tecnico_id'
         );
     }
 }
