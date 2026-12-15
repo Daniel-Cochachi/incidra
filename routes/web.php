@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AutenticacionController;
+use App\Http\Controllers\PanelController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -8,9 +9,9 @@ Route::get('/', function () {
 });
 
 
-Route::middleware('guest')->group(function(){
+Route::middleware('guest')->group(function () {
 
-    Route::get('/iniciar-sesion',[
+    Route::get('/iniciar-sesion', [
         AutenticacionController::class,
         'mostrarLogin'
     ])->name('login');
@@ -21,11 +22,12 @@ Route::middleware('guest')->group(function(){
     ])->name('login.iniciar');
 });
 
-Route::middleware('auth')->group(function(){
+Route::middleware('auth')->group(function () {
 
-    Route::get('/panel', function(){
-        return view('panel.index');
-    })->name('dashboard');
+    Route::get('/panel', [
+        PanelController::class,
+        'index'
+    ])->name('dashboard');
 
     Route::post('/cerrar-sesion', [
         AutenticacionController::class,

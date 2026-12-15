@@ -1,0 +1,47 @@
+.indicador {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.indicador-punto {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.indicador-abierto {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.indicador-asignado {
+    background: #ede9fe;
+    color: #6d28d9;
+}
+
+.indicador-en_progreso {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.indicador-resuelto {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.indicador-cerrado {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.indicador-reabierto {
+    background: #ffedd5;
+    color: #c2410c;
+}

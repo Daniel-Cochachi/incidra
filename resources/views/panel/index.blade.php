@@ -1,64 +1,128 @@
-@extends('layouts.app')
+@extends('layouts.panel')
 
-@section('titulo', 'Panel principal | Incidra')
+@section('titulo', 'Panel general | Incidra')
 
-@section('contenido')
+@section('titulo-pagina', 'Inicio')
 
-<nav class="navbar navbar-dark bg-dark">
+@section('contenido-panel')
 
-    <div class="container">
+    <section class="pagina-cabecera">
 
-        <a class="navbar-brand"
-            href="{{ route('dashboard') }}">
-            Incidra
-        </a>
+        <span class="pagina-etiqueta">
+            RESUMEN GENERAL
+        </span>
 
-        <form action="{{ route('logout') }}"
-            method="POST">
+        <h1 class="pagina-titulo">
+            Panel de incidencias
+        </h1>
 
-            @csrf
+        <p class="pagina-descripcion">
+            Bienvenido, {{ auth()->user()->nombre }}.
+            Supervisa tu actividad de soporte
+        </p>
 
-            <button type="submit"
-                class="btn btn-outline-light btn-sm">
-                Cerrar sesión
-            </button>
+    </section>
 
-        </form>
+    <section class="estadisticas-grid">
 
-    </div>
+        <x-tarjeta-estadistica titulo="Total de tickets" :valor="$estadisticas['total']" icono="ticket" variante="primaria" />
 
-</nav>
+        <x-tarjeta-estadistica titulo="Tickets abiertos" :valor="$estadisticas['abiertos']" icono="inbox" variante="azul" />
 
-<main class="container py-5">
+        <x-tarjeta-estadistica titulo="En progreso" :valor="$estadisticas['en_progreso']" icono="clock" variante="naranja" />
 
-    <h2>
-        Bienvenido, {{ auth()->user()->nombre }}
-    </h2>
+        <x-tarjeta-estadistica titulo="Resueltos" :valor="$estadisticas['resueltos']" icono="circle-check" variante="verde" />
 
-    <div class="card border-0 shadow-sm mt-4">
+    </section>
+    <section class="tarjeta">
 
-        <div class="card-body">
+        <div class="tarjeta-cabecera">
 
-            <p>
-                <strong>Correo:</strong>
-                {{ auth()->user()->email }}
-            </p>
+            <h2 class="tarjeta-titulo">
+                Incidencias recientes
+            </h2>
 
-            <p>
-                <strong>Rol:</strong>
-                {{ ucfirst(auth()->user()->rol->value) }}
-            </p>
-
-            <p>
-                <strong>Departamento:</strong>
-                {{ auth()->user()->departamento?->nombre
-                    ?? 'Sin departamento' }}
+            <p class="tarjeta-descripcion">
+                Últimas solicitudes de soporte registradas.
             </p>
 
         </div>
 
-    </div>
+        @if ($ticketsRecientes->isEmpty())
 
-</main>
+            <div class="estado-vacio">
+
+                <div class="estado-vacio-icono">
+                    <i data-lucide="inbox"></i>
+                </div>
+
+                <h3 class="estado-vacio-titulo">
+                    Todavía no hay incidencias
+                </h3>
+
+                <p class="estado-vacio-descripcion">
+                    Las solicitudes de soporte aparecerán
+                    aquí cuando se registren nuevos tickets.
+                </p>
+
+            </div>
+        @else
+            <div class="tabla-contenedor">
+
+                <table class="tabla">
+
+                    <thead>
+                        <tr>
+                            <th scope="col">Código</th>
+                            <th scope="col">Incidencia</th>
+                            <th scope="col">Solicitante</th>
+                            <th scope="col">Estado</th>
+                            <th scope="col">Fecha</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @foreach ($ticketsRecientes as $ticket)
+                            <tr>
+
+                                <td class="tabla-codigo">
+                                    {{ $ticket->codigo }}
+                                </td>
+
+                                <td>
+                                    <p class="tabla-texto">
+                                        {{ $ticket->titulo }}
+                                    </p>
+
+                                    <span class="tabla-secundario">
+                                        {{ $ticket->categoria->nombre }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    {{ $ticket->solicitante->nombre }}
+                                </td>
+
+                                <td>
+                                    <x-estado-ticket :estado="$ticket->estado" />
+                                </td>
+
+                                <td class="tabla-fecha">
+                                    {{ $ticket->created_at->format('d/m/Y') }}
+                                </td>
+
+                            </tr>
+                        @endforeach
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        @endif
+
+    </section>
 
 @endsection

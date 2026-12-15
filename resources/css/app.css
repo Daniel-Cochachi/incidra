@@ -3,5 +3,12 @@
 
 @import './componentes/botones.css';
 @import './componentes/formularios.css';
+@import './componentes/indicadores.css';
+@import './componentes/tablas.css';
+@import './componentes/estado-vacio.css';
 
 @import './paginas/autenticacion.css';
+@import './paginas/dashboard.css';
+
+@import './layouts/panel.css';
+

@@ -1,0 +1,59 @@
+.tabla-contenedor {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tabla {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 13px;
+}
+
+.tabla thead {
+    background: var(--color-fondo);
+}
+
+.tabla th {
+    padding: 14px 16px;
+    color: var(--color-secundario);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.tabla td {
+    padding: 18px 16px;
+    border-bottom: 1px solid var(--color-borde);
+    vertical-align: middle;
+}
+
+.tabla tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.tabla tbody tr:hover {
+    background: #fafaff;
+}
+
+.tabla-codigo {
+    color: var(--color-primario);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.tabla-texto {
+    font-weight: 600;
+}
+
+.tabla-secundario {
+    color: var(--color-secundario);
+    font-size: 12px;
+}
+
+.tabla-fecha {
+    white-space: nowrap;
+    color: var(--color-secundario);
+}
