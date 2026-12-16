@@ -38,3 +38,48 @@
     color: var(--color-error);
     font-size: 12px;
 }
+
+
+.tarjeta-formulario {
+    width: 100%;
+    max-width: none;
+}
+
+.formulario-modulo {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.formulario-acciones {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 24px;
+    border-top: 1px solid var(--color-borde);
+}
+
+.formulario-ayuda {
+    font-size: 12px;
+    color: var(--color-secundario);
+}
+
+textarea.campo-entrada {
+    resize: vertical;
+    min-height: 130px;
+}
+
+.enlace-volver {
+    display: block;
+    width: fit-content;
+    margin-bottom: 24px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-secundario);
+}
+
+.enlace-volver:hover {
+    color: var(--color-primario);
+}

@@ -19,8 +19,8 @@
             </span>
 
             <h1 class="presentacion-titulo">
-                Menos incidencias
-                Más soluciones
+                Sistema de
+                Gestion de incidencias
             </h1>
 
             <p class="presentacion-descripcion">

@@ -6,9 +6,13 @@
 @import './componentes/indicadores.css';
 @import './componentes/tablas.css';
 @import './componentes/estado-vacio.css';
+@import './componentes/filtros.css';
+@import './componentes/paginacion.css';
+@import './componentes/alertas.css';
 
 @import './paginas/autenticacion.css';
 @import './paginas/dashboard.css';
+@import './paginas/departamentos.css';
 
 @import './layouts/panel.css';
 

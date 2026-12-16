@@ -12,7 +12,9 @@ import {
     ClipboardList,
     LogOut,
     Clock,
-    CircleCheck
+    CircleCheck,
+    Pencil,
+    Power
 } from 'lucide';
 
 createIcons({
@@ -27,7 +29,9 @@ createIcons({
         ClipboardList,
         LogOut,
         Clock,
-        CircleCheck
+        CircleCheck,
+        Pencil,
+        Power
     }
 });
 

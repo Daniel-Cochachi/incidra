@@ -1,7 +1,6 @@
 <aside class="sidebar">
 
-    <a href="{{ route('dashboard') }}"
-        class="sidebar-marca">
+    <a href="{{ route('dashboard') }}" class="sidebar-marca">
 
         <i data-lucide="ticket"></i>
 
@@ -29,8 +28,7 @@
 
             </a>
 
-            <span class="menu-enlace pendiente"
-                aria-disabled="true">
+            <span class="menu-enlace pendiente" aria-disabled="true">
 
                 <i data-lucide="ticket"></i>
 
@@ -38,31 +36,26 @@
 
             </span>
 
-            @if(auth()->user()->rol === \App\Enums\RolUsuario::TECNICO)
-
-                <span class="menu-enlace pendiente"
-                    aria-disabled="true">
+            @if (auth()->user()->rol === \App\Enums\RolUsuario::TECNICO)
+                <span class="menu-enlace pendiente" aria-disabled="true">
 
                     <i data-lucide="clipboard-list"></i>
 
                     Tickets asignados
 
                 </span>
-
             @endif
 
         </div>
 
-        @if(auth()->user()->rol === \App\Enums\RolUsuario::ADMINISTRADOR)
-
+        @if (auth()->user()->rol === \App\Enums\RolUsuario::ADMINISTRADOR)
             <div class="menu-grupo">
 
                 <span class="menu-etiqueta">
                     ADMINISTRACIÓN
                 </span>
 
-                <span class="menu-enlace pendiente"
-                    aria-disabled="true">
+                <span class="menu-enlace pendiente" aria-disabled="true">
 
                     <i data-lucide="inbox"></i>
 
@@ -70,8 +63,7 @@
 
                 </span>
 
-                <span class="menu-enlace pendiente"
-                    aria-disabled="true">
+                <span class="menu-enlace pendiente" aria-disabled="true">
 
                     <i data-lucide="users"></i>
 
@@ -79,17 +71,17 @@
 
                 </span>
 
-                <span class="menu-enlace pendiente"
-                    aria-disabled="true">
+                <a href="{{ route('departamentos.index') }}"
+                    class="menu-enlace
+    {{ request()->routeIs('departamentos.*') ? 'activo' : '' }}">
 
                     <i data-lucide="building-2"></i>
 
                     Departamentos
 
-                </span>
+                </a>
 
-                <span class="menu-enlace pendiente"
-                    aria-disabled="true">
+                <span class="menu-enlace pendiente" aria-disabled="true">
 
                     <i data-lucide="layers"></i>
 
@@ -97,8 +89,7 @@
 
                 </span>
 
-                <span class="menu-enlace pendiente"
-                    aria-disabled="true">
+                <span class="menu-enlace pendiente" aria-disabled="true">
 
                     <i data-lucide="chart-no-axes-combined"></i>
 
@@ -107,7 +98,6 @@
                 </span>
 
             </div>
-
         @endif
 
     </nav>

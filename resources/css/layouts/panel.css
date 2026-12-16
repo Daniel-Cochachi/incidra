@@ -290,3 +290,12 @@ a.menu-enlace:hover {
     align-items: center;
     gap: 12px;
 }
+
+
+.pagina-cabecera-acciones {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 20px;
+}

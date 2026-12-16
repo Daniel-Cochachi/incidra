@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AutenticacionController;
+use App\Http\Controllers\DepartamentoController;
 use App\Http\Controllers\PanelController;
 use Illuminate\Support\Facades\Route;
 
@@ -50,3 +51,29 @@ Route::middleware('auth')->group(function () {
         return 'Acceso autorizado: Personal de soporte';
     })->middleware('rol:administrador,tecnico');
 });
+
+Route::middleware(['auth','rol:administrador'])
+    ->group(function(){
+
+        Route::patch(
+            '/departamentos/{departamento}/estado',
+            [
+                DepartamentoController::class,
+                'cambiarEstado'
+            ]
+        )->name('departamentos.estado');
+
+        Route::resource(
+            'departamentos',
+            DepartamentoController::class
+        )->parameters([
+            'departamentos' => 'departamento',
+        ])->only([
+            'index',
+            'create',
+            'store',
+            'edit',
+            'update',
+        ]);
+
+    });

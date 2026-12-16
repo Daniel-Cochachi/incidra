@@ -45,3 +45,16 @@
     background: #ffedd5;
     color: #c2410c;
 }
+
+/*
+* paginacion
+**/
+.indicador-activo {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.indicador-inactivo {
+    background: #f1f5f9;
+    color: #475569;
+}

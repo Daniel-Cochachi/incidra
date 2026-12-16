@@ -1,0 +1,23 @@
+.alerta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    border: 1px solid transparent;
+    border-radius: var(--radio-medio);
+    margin-bottom: 24px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.alerta-exito {
+    background: #f0fdf4;
+    color: #15803d;
+    border-color: #bbf7d0;
+}
+
+.alerta svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
