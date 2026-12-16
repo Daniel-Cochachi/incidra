@@ -81,13 +81,15 @@
 
                 </a>
 
-                <span class="menu-enlace pendiente" aria-disabled="true">
+                <a href="{{ route('categorias.index') }}"
+                    class="menu-enlace
+    {{ request()->routeIs('categorias.*') ? 'activo' : '' }}">
 
-                    <i data-lucide="layers"></i>
+                    <i data-lucide="building-2"></i>
 
-                    Categorías
+                    Categorias
 
-                </span>
+                </a>
 
                 <span class="menu-enlace pendiente" aria-disabled="true">
 

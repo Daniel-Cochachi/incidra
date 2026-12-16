@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AutenticacionController;
+use App\Http\Controllers\CategoriaController;
 use App\Http\Controllers\DepartamentoController;
 use App\Http\Controllers\PanelController;
 use Illuminate\Support\Facades\Route;
@@ -52,8 +53,8 @@ Route::middleware('auth')->group(function () {
     })->middleware('rol:administrador,tecnico');
 });
 
-Route::middleware(['auth','rol:administrador'])
-    ->group(function(){
+Route::middleware(['auth', 'rol:administrador'])
+    ->group(function () {
 
         Route::patch(
             '/departamentos/{departamento}/estado',
@@ -76,4 +77,26 @@ Route::middleware(['auth','rol:administrador'])
             'update',
         ]);
 
+        //categorias
+
+        Route::patch(
+            '/categorias/{categoria}/estado',
+            [
+                CategoriaController::class,
+                'cambiarEstado'
+            ]
+        )->name('categorias.estado');
+
+        Route::resource(
+            'categorias',
+            CategoriaController::class
+        )->parameters([
+            'categorias' => 'categoria',
+        ])->only([
+            'index',
+            'create',
+            'store',
+            'edit',
+            'update',
+        ]);
     });

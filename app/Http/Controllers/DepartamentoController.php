@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\View\View;
 use App\Http\Requests\GuardarDepartamentoRequest;
 use App\Http\Requests\ActualizarDepartamentoRequest;
-use App\Http\Requests\CambiarEstadoDepartamentoRequest;
+use App\Http\Requests\CambiarEstadoRequest;
 use Illuminate\Http\RedirectResponse;
 
 
@@ -93,7 +93,7 @@ class DepartamentoController extends Controller
     }
 
     public function cambiarEstado(
-        CambiarEstadoDepartamentoRequest $request,
+        CambiarEstadoRequest $request,
         Departamento $departamento
     ): RedirectResponse
     {

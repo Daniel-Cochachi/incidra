@@ -1,10 +1,12 @@
-.departamento-identidad {
+.departamento-identidad,
+.categoria-identidad {
     display: flex;
     align-items: center;
     gap: 14px;
 }
 
-.departamento-icono {
+.departamento-icono,
+.categoria-icono {
     display: grid;
     place-items: center;
     flex-shrink: 0;
@@ -15,7 +17,8 @@
     color: var(--color-primario);
 }
 
-.departamento-icono svg {
+.departamento-icono svg,
+.categoria-icono svg {
     width: 20px;
     height: 20px;
     stroke-width: 1.8;
